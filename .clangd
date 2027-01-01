@@ -1,0 +1,9 @@
+CompileFlags:
+  Add:
+    - -std=c++23
+    - -Wextra
+    - -Wall
+    - -pthread
+    - -I/home/nir/vulkan_engine/include
+    - -DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS
+  Compiler: g++
