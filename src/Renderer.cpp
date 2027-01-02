@@ -489,6 +489,7 @@ void vk_recordTransferCommandBuffer() {
       .dstOffset = 0,
       .size = Vertex::VerteciesSize};
   transferCommandBuffer.copyBuffer(stagingBuffer, vertexBuffer, region);
+  println("vertecies size:{} , indecies size:{}", Vertex::VerteciesSize, Vertex::IndicesSize);
   vk::BufferCopy regionIndeces{
       .srcOffset = Vertex::VerteciesSize,
       .dstOffset = 0,
@@ -527,8 +528,11 @@ void vk_recordCommandBuffer(uint32_t imageIndex) {
                                                                    -static_cast<float>(swapChainExtent.height), 0.0f, 1.0f));
   graphicsCommandBuffers[currentFrame].setScissor(0, vk::Rect2D(vk::Offset2D(0, 0), swapChainExtent));
   graphicsCommandBuffers[currentFrame].bindVertexBuffers(0, *vertexBuffer, {0});
+  graphicsCommandBuffers[currentFrame].bindIndexBuffer(*indeciesBuffer, 0, vk::IndexType::eUint16);
   graphicsCommandBuffers[currentFrame].bindDescriptorSets(vk::PipelineBindPoint::eGraphics, pipelineLayout, 0, *cameraDescriptorSets[currentFrame], nullptr);
-  graphicsCommandBuffers[currentFrame].draw(Vertex::cubeVertices.size(), 1, 0, 0);
+
+  // graphicsCommandBuffers[currentFrame].draw(Vertex::cubeVertices.size(), 1, 0, 0);
+  graphicsCommandBuffers[currentFrame].drawIndexed(Vertex::cubeIndices.size(), 1, 0, 0, 0);
 
   graphicsCommandBuffers[currentFrame].endRendering();
   transition_image_layout(imageIndex,
@@ -585,6 +589,14 @@ void vk_recreateSwapChain(){
 	vk_cleanupSwapChain();
 	vk_createSwapChain(); 
 	vk_createImageViews();
+	std::vector <vk::raii::Semaphore> rendererFinishedSemaphores_cp; 
+
+	for(size_t i = 0 ; i < swapChainImages.size(); ++i)
+		rendererFinishedSemaphores_cp.emplace_back(vk::raii::Semaphore(device,vk::SemaphoreCreateInfo()));
+
+	rendererFinishedSemaphores = std::move(rendererFinishedSemaphores_cp); 
+
+
 
 }
 

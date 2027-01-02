@@ -78,6 +78,7 @@ void BlackframeEngine::EngineDrawFrame() {
   auto [result, imageIndex] = Blackframe::Renderer::swapChain.acquireNextImage(
       UINT64_MAX, *Blackframe::Renderer::presentCompleteSemaphores[Blackframe::Renderer::currentFrame], nullptr);
 
+  println("frame:{}\n imageIndex:{} semaphoreVecSize{}\n swapChainImageSize{}", Blackframe::Renderer::currentFrame, imageIndex, Blackframe::Renderer::rendererFinishedSemaphores.size(), Blackframe::Renderer::swapChainImageViews.size());
   if (result == vk::Result::eErrorOutOfDateKHR) {
     Blackframe::Renderer::vk_recreateSwapChain();
     assert(result == vk::Result::eTimeout || result == vk::Result::eNotReady);

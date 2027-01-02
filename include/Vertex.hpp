@@ -80,7 +80,7 @@ inline constexpr std::array<std::uint16_t, 36> cubeIndices = {
     22,
     23,
 };
-inline uint32_t IndicesSize = cubeIndices.size() * sizeof(uint32_t);
+inline uint32_t IndicesSize = cubeIndices.size() * sizeof(std::uint16_t);
 
 vk::VertexInputBindingDescription getBindingDescription();
 std::array<vk::VertexInputAttributeDescription, 2> getAttributeDescription();
